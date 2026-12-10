@@ -56,3 +56,14 @@
     width: 100%;
   }
 }
+
+/* third hero button ("Contact us with Eyas"): outlined so it reads as secondary to "See the Menu" */
+.btn.hero-eyas {
+  background: transparent;
+  color: var(--yellow);
+  border: 2px solid var(--yellow);
+  box-shadow: none;
+}
+.btn.hero-eyas:hover {
+  background: rgba(255, 197, 49, 0.12);
+}

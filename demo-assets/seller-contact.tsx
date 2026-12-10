@@ -20,7 +20,7 @@ const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent
 
 function SellerContact() {
   return (
-    <section className="seller section--cream" aria-labelledby="seller-title" data-seller-contact>
+    <section id="work-with-eyas" className="seller section--cream" aria-labelledby="seller-title" data-seller-contact>
       <TornEdge color="var(--brown)" flip seed={57} />
       <div className="seller__inner">
         <div className="seller__text">
@@ -63,8 +63,28 @@ function SellerContact() {
   )
 }
 
+/** A third hero button that jumps to the band. Added next to "See the Menu" / "Find Us" before the
+ *  hero's intro runs, so it gets the same entrance animation as its neighbours. */
+function addHeroButton() {
+  const ctas = document.querySelector('.hero__ctas')
+  if (!ctas) return false
+  if (!ctas.querySelector('.hero-eyas')) {
+    const a = document.createElement('a')
+    a.className = 'btn hero-eyas'
+    a.href = '#work-with-eyas'
+    a.setAttribute('data-cursor', 'Say hi')
+    a.textContent = 'Contact us with Eyas'
+    ctas.appendChild(a)
+  }
+  return true
+}
+
 function mount() {
   if (!/^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._]+\/?$/.test(INSTAGRAM_URL)) return
+  if (!addHeroButton()) {
+    const mo = new MutationObserver(() => addHeroButton() && mo.disconnect())
+    mo.observe(document.getElementById('root') ?? document.body, { childList: true, subtree: true })
+  }
   const place = () => {
     const footer = document.querySelector('footer.footer')
     if (!footer?.parentNode) return false
