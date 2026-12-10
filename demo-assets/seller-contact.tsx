@@ -9,8 +9,14 @@ import { Icon } from '../src/lib/Icon'
 import { TornEdge } from '../src/lib/TornEdge'
 import './seller-contact.css'
 
-/** The seller's confirmed business Instagram profile. Left empty, the band is not shown. */
-const INSTAGRAM_URL = ''
+/** The seller's business Instagram profile (confirmed by the seller). Left empty, the band is not shown. */
+const INSTAGRAM_URL = 'https://www.instagram.com/eissa_aldali/'
+/** The seller's WhatsApp (Canada, +1 647 581 9684), opening a chat with a ready first message. */
+const WHATSAPP_NUMBER = '16475819684'
+const WHATSAPP_LABEL = '+1 647-581-9684'
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hi Eyas, I saw the Fire Alley demo and I'd like a quote for my restaurant's website.",
+)}`
 
 function SellerContact() {
   return (
@@ -27,16 +33,30 @@ function SellerContact() {
             your brand.
           </p>
         </div>
-        <a
-          className="btn btn--orange btn--big seller__cta"
-          href={INSTAGRAM_URL}
-          target="_blank"
-          rel="noopener"
-          aria-label="Message Eyas for a quote on Instagram (opens in a new tab)"
-        >
-          <Icon name="instagram" size={20} />
-          <span>Message Eyas for a quote</span>
-        </a>
+        <div className="seller__actions">
+          <a
+            className="btn btn--orange btn--big seller__cta"
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener"
+            aria-label="Message Eyas for a quote on Instagram (opens in a new tab)"
+          >
+            <Icon name="instagram" size={20} />
+            <span>Message Eyas for a quote</span>
+          </a>
+          {/^\d{8,15}$/.test(WHATSAPP_NUMBER) && (
+            <a
+              className="btn btn--brown btn--big seller__cta"
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener"
+              aria-label={`WhatsApp Eyas at ${WHATSAPP_LABEL} (opens in a new tab)`}
+            >
+              <Icon name="phone" size={20} />
+              <span>{`WhatsApp ${WHATSAPP_LABEL}`}</span>
+            </a>
+          )}
+        </div>
       </div>
       <TornEdge color="var(--orange)" seed={58} />
     </section>
