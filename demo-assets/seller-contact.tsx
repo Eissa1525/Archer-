@@ -63,28 +63,48 @@ function SellerContact() {
   )
 }
 
-/** A third hero button that jumps to the band. Added next to "See the Menu" / "Find Us" before the
- *  hero's intro runs, so it gets the same entrance animation as its neighbours. */
-function addHeroButton() {
-  const ctas = document.querySelector('.hero__ctas')
-  if (!ctas) return false
-  if (!ctas.querySelector('.hero-eyas')) {
-    const a = document.createElement('a')
-    a.className = 'btn hero-eyas'
-    a.href = '#work-with-eyas'
-    a.setAttribute('data-cursor', 'Say hi')
-    a.textContent = 'Contact us with Eyas'
-    ctas.appendChild(a)
+/** A small round button that stays on screen (top right, under the menu button) while scrolling and
+ *  jumps to the band. "Contact us with Eyas" runs around its edge, like the contact section's ring. */
+function EyasBadge() {
+  const ring = 'CONTACT US WITH EYAS • '
+  return (
+    <a className="eyas-fab" href="#work-with-eyas" aria-label="Contact us with Eyas" data-cursor="Say hi">
+      <svg className="eyas-fab__ring" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <path id="eyas-fab-path" d="M50,50 m-33,0 a33,33 0 1,1 66,0 a33,33 0 1,1 -66,0" />
+        </defs>
+        <text>
+          <textPath href="#eyas-fab-path" textLength="205" lengthAdjust="spacing">
+            {ring}
+          </textPath>
+        </text>
+      </svg>
+      <span className="eyas-fab__core" aria-hidden="true">
+        <Icon name="arrow" size={18} />
+      </span>
+    </a>
+  )
+}
+
+function addBadge() {
+  const host = document.createElement('div')
+  host.setAttribute('translate', 'no')
+  document.body.appendChild(host)
+  createRoot(host).render(<EyasBadge />)
+  // step aside while the band itself is on screen: the badge would only repeat it there
+  const watch = () => {
+    const band = document.getElementById('work-with-eyas')
+    if (!band) return requestAnimationFrame(watch)
+    new IntersectionObserver(([e]) => document.documentElement.classList.toggle('eyas-band-visible', e.isIntersecting), {
+      threshold: 0.25,
+    }).observe(band)
   }
-  return true
+  watch()
 }
 
 function mount() {
   if (!/^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._]+\/?$/.test(INSTAGRAM_URL)) return
-  if (!addHeroButton()) {
-    const mo = new MutationObserver(() => addHeroButton() && mo.disconnect())
-    mo.observe(document.getElementById('root') ?? document.body, { childList: true, subtree: true })
-  }
+  addBadge()
   const place = () => {
     const footer = document.querySelector('footer.footer')
     if (!footer?.parentNode) return false
