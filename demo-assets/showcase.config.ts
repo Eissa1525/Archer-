@@ -14,3 +14,7 @@ const showcase: SiteConfig = {
   credits: { ...demo.credits, photoCredits: { prefix: 'Photos from Unsplash (Unsplash License)', label: 'Photo credits', url: './credits.html' } },
 }
 export default showcase
+
+// Public demo only: the seller's "want a website like this?" band above the footer. This module is
+// also evaluated at build time in Node, so the band is only loaded in the browser.
+if (typeof document !== 'undefined') void import('./seller-contact')
