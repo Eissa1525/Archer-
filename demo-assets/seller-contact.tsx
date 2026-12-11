@@ -63,25 +63,13 @@ function SellerContact() {
   )
 }
 
-/** A small round button that stays on screen (top right, under the menu button) while scrolling and
- *  jumps to the band. "Contact us with Eyas" runs around its edge, like the contact section's ring. */
+/** A small button that stays on screen (top right, under the menu button) while scrolling and jumps
+ *  to the band. Dark with yellow text, so it never reads as the restaurant's orange "Contact Us". */
 function EyasBadge() {
-  const ring = 'CONTACT US WITH EYAS • '
   return (
-    <a className="eyas-fab" href="#work-with-eyas" aria-label="Contact us with Eyas" data-cursor="Say hi">
-      <svg className="eyas-fab__ring" viewBox="0 0 100 100" aria-hidden="true">
-        <defs>
-          <path id="eyas-fab-path" d="M50,50 m-33,0 a33,33 0 1,1 66,0 a33,33 0 1,1 -66,0" />
-        </defs>
-        <text>
-          <textPath href="#eyas-fab-path" textLength="205" lengthAdjust="spacing">
-            {ring}
-          </textPath>
-        </text>
-      </svg>
-      <span className="eyas-fab__core" aria-hidden="true">
-        <Icon name="arrow" size={18} />
-      </span>
+    <a className="eyas-fab" href="#work-with-eyas" data-cursor="Say hi">
+      <span>Connect with Eyas</span>
+      <Icon name="arrow" size={15} className="eyas-fab__arrow" />
     </a>
   )
 }
